@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: streamit-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: false
+    envVars:
+      - key: APP_DEBUG
+        value: "true"
+      - key: DB_DATABASE
+        value: streamit
+      - key: DB_USERNAME
+        value: streamit
+      - key: DB_PASSWORD
+        generateValue: true
